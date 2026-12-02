@@ -8,6 +8,7 @@ import Photo from "@/components/Photo";
 import BookCard from "@/components/BookCard";
 import Reveal from "@/components/Reveal";
 import { Btn } from "@/components/Btn";
+import WhereToGet from "@/components/WhereToGet";
 
 export function generateStaticParams() { return books.map((b) => ({ id: b.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -87,6 +88,8 @@ export default async function BookPage({ params }: { params: Promise<{ id: strin
           {b.olKey && <p className="mt-10 text-[13px] text-taupe-deep">more editions on <a className="underline" href={`https://openlibrary.org${b.olKey}`} target="_blank" rel="noreferrer">Open Library ↗</a></p>}
         </Reveal>
       </section>
+
+      <div className="mx-auto mt-20 max-w-[1400px] px-4 md:px-8"><WhereToGet book={b} /></div>
 
       <section className="mx-auto mt-24 max-w-[1400px] px-4 md:px-8">
         <h2 className="display text-[40px] md:text-[56px]">if you like this</h2>

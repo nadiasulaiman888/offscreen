@@ -9,6 +9,19 @@ BOOKS = {
  "the-awakening":"kate-chopin/the-awakening",
  "mrs-dalloway":"virginia-woolf/mrs-dalloway",
 }
+NEW = {
+ "little-women":"louisa-may-alcott/little-women",
+ "persuasion":"jane-austen/persuasion",
+ "emma":"jane-austen/emma",
+ "sense-and-sensibility":"jane-austen/sense-and-sensibility",
+ "the-age-of-innocence":"edith-wharton/the-age-of-innocence",
+ "the-house-of-mirth":"edith-wharton/the-house-of-mirth",
+ "anne-of-green-gables":"l-m-montgomery/anne-of-green-gables",
+ "the-secret-garden":"frances-hodgson-burnett/the-secret-garden",
+ "dracula":"bram-stoker/dracula",
+ "to-the-lighthouse":"virginia-woolf/to-the-lighthouse",
+}
+if len(sys.argv) > 1 and sys.argv[1] == "new": BOOKS = NEW
 def clean(s):
     s=re.sub(r'<br\s*/?>',' ',s); s=re.sub(r'<[^>]+>','',s); s=html.unescape(s)
     return re.sub(r'\s+',' ',s).strip()

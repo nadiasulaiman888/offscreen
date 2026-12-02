@@ -76,7 +76,7 @@ export default function Home() {
         <div className="order-2 flex flex-col justify-center bg-espresso px-6 py-16 text-cream md:order-1 md:px-14">
           <p className="eyebrow !text-cream/60">the reading room</p>
           <h2 className="display mt-4 text-[52px] md:text-[84px]">classics, but you get them.</h2>
-          <p className="mt-5 max-w-md text-[17px] text-cream/75">read Austen, the Brontës, Wilde and Woolf for free. tap any word you don&apos;t know and get what it means, in normal words. save it to <span className="serif italic">words i actually know now.</span></p>
+          <p className="mt-5 max-w-md text-[17px] text-cream/75">read Austen, the Brontës, Wharton and Woolf for free. tap any word you don&apos;t know and get what it means, in normal words. save it to <span className="serif italic">words i actually know now.</span></p>
           <div className="mt-8"><Btn href="/reading-room" variant="light">open the reading room</Btn></div>
         </div>
         <div className="relative order-1 aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[560px]"><Photo k="pagesWarm" alt="open book pages in warm light" /></div>
@@ -87,7 +87,7 @@ export default function Home() {
         <h2 className="display mx-auto mt-4 max-w-4xl text-[48px] md:text-[96px]">close the feed. open a book.</h2>
         <p className="mx-auto mt-5 max-w-lg text-[17px] text-espresso/75">set a 10, 15, 20 or 30-minute timer, put your phone face down, and read. we&apos;ll keep a gentle tally. no streaks, no guilt.</p>
         <div className="mt-8"><Btn href="/club">start a session</Btn></div>
-        <p className="mt-10 text-[13px] text-taupe-deep">{books.length} hand-picked books · 8 free classics · 12 moodboards</p>
+        <p className="mt-10 text-[13px] text-taupe-deep">{books.length} hand-picked books · {books.filter((b) => b.publicDomain).length} free classics · 12 moodboards</p>
       </section>
     </>
   );
