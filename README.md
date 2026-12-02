@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# offscreen.
 
-## Getting Started
+**less screen time. more plot twists.**
 
-First, run the development server:
+A reading lifestyle web app for people who want to scroll less and read more.
+
+**Live:** https://offscreen-alpha.vercel.app
+
+## What it does
+
+- **Find your read**: a 5-question quiz (your era, emotional bandwidth, ideal afternoon, reader type, what you're avoiding). Weighted scoring picks 3 books and one of 5 reader personalities, with a shareable result.
+- **Moodboards**: 12 curated moods (yearning, downtown girl, rainy new york afternoons…), each with a photo collage and books. Intentionally not an endless feed.
+- **The reading room**: 8 public-domain classics. Tap any word to get a plain-English "basically" meaning, part of speech, pronunciation and the sentence it came from, then save it to *words i actually know now*. Text size, dark mode, bookmarks and saved progress.
+- **Book pages**: synopsis, vibe collage, difficulty, length, atmosphere, themes, "read this if…" and similar books.
+- **Offscreen club**: 10/15/20/30-minute reading sessions, a daily goal and a weekly summary, with no streaks or leaderboards.
+- **My shelf**: currently reading, want to read, finished, saved moods, saved words, minutes and personality, stored locally with no account.
+- **Discover**: search and mood filters over the curated shelf, with an Open Library fallback.
+
+## Built with
+
+Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Framer Motion. Static generation for every book and moodboard page; client state in localStorage.
+
+## Data
+
+- Covers and book metadata: [Open Library](https://openlibrary.org)
+- Classic texts: [Standard Ebooks](https://standardebooks.org) (public domain)
+- Definitions: [Free Dictionary API](https://dictionaryapi.dev), plus a hand-written list for archaic words
+- Photos: [Unsplash](https://unsplash.com) (Unsplash License)
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
