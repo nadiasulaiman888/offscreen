@@ -1,0 +1,19 @@
+import json,urllib.request,urllib.parse,time
+B=[("the-wall","The Wall","Marlen Haushofer"),("i-who-have-never-known-men","I Who Have Never Known Men","Jacqueline Harpman"),("madonna-in-a-fur-coat","Madonna in a Fur Coat","Sabahattin Ali"),("acotar","A Court of Thorns and Roses","Sarah J. Maas"),("fourth-wing","Fourth Wing","Rebecca Yarros"),("legends-and-lattes","Legends & Lattes","Travis Baldree"),("the-night-circus","The Night Circus","Erin Morgenstern"),("piranesi","Piranesi","Susanna Clarke"),("klara-and-the-sun","Klara and the Sun","Kazuo Ishiguro"),("the-midnight-library","The Midnight Library","Matt Haig"),("convenience-store-woman","Convenience Store Woman","Sayaka Murata"),("before-the-coffee-gets-cold","Before the Coffee Gets Cold","Toshikazu Kawaguchi"),("mexican-gothic","Mexican Gothic","Silvia Moreno-Garcia"),("stolen-focus","Stolen Focus","Johann Hari"),("normal-people","Normal People","Sally Rooney"),("conversations-with-friends","Conversations with Friends","Sally Rooney"),("my-year-of-rest-and-relaxation","My Year of Rest and Relaxation","Ottessa Moshfegh"),("tomorrow-and-tomorrow","Tomorrow, and Tomorrow, and Tomorrow","Gabrielle Zevin"),("evelyn-hugo","The Seven Husbands of Evelyn Hugo","Taylor Jenkins Reid"),("beach-read","Beach Read","Emily Henry"),("book-lovers","Book Lovers","Emily Henry"),("the-secret-history","The Secret History","Donna Tartt"),("circe","Circe","Madeline Miller"),("the-song-of-achilles","The Song of Achilles","Madeline Miller"),("a-little-life","A Little Life","Hanya Yanagihara"),("eileen","Eileen","Ottessa Moshfegh"),("bunny","Bunny","Mona Awad"),("severance","Severance","Ling Ma"),("sweetbitter","Sweetbitter","Stephanie Danler"),("just-kids","Just Kids","Patti Smith"),("call-me-by-your-name","Call Me by Your Name","André Aciman"),("the-bell-jar","The Bell Jar","Sylvia Plath"),("crying-in-h-mart","Crying in H Mart","Michelle Zauner"),("daisy-jones","Daisy Jones & The Six","Taylor Jenkins Reid"),("cerulean-sea","The House in the Cerulean Sea","TJ Klune"),("six-of-crows","Six of Crows","Leigh Bardugo"),("addie-larue","The Invisible Life of Addie LaRue","V. E. Schwab"),("pride-and-prejudice","Pride and Prejudice","Jane Austen"),("jane-eyre","Jane Eyre","Charlotte Brontë"),("wuthering-heights","Wuthering Heights","Emily Brontë"),("the-picture-of-dorian-gray","The Picture of Dorian Gray","Oscar Wilde"),("frankenstein","Frankenstein","Mary Shelley"),("the-great-gatsby","The Great Gatsby","F. Scott Fitzgerald"),("the-awakening","The Awakening","Kate Chopin"),("mrs-dalloway","Mrs Dalloway","Virginia Woolf")]
+out={}
+for bid,t,a in B:
+    q=urllib.parse.urlencode({"title":t,"author":a,"limit":5,"fields":"key,title,author_name,cover_i,number_of_pages_median,first_publish_year,edition_count"})
+    try:
+        d=json.load(urllib.request.urlopen(urllib.request.Request("https://openlibrary.org/search.json?"+q,headers={"User-Agent":"offscreen-dev"}),timeout=30))
+        docs=[x for x in d["docs"] if x.get("cover_i")] or d["docs"]
+        if not docs:
+            q=urllib.parse.urlencode({"q":t+" "+a,"limit":5,"fields":"key,title,author_name,cover_i,number_of_pages_median,first_publish_year,edition_count"})
+            d=json.load(urllib.request.urlopen(urllib.request.Request("https://openlibrary.org/search.json?"+q,headers={"User-Agent":"offscreen-dev"}),timeout=30))
+            docs=[x for x in d["docs"] if x.get("cover_i")] or d["docs"]
+        x=max(docs,key=lambda z:z.get("edition_count",0)) if docs else {}
+        out[bid]={"olKey":x.get("key"),"coverId":x.get("cover_i"),"pages":x.get("number_of_pages_median"),"year":x.get("first_publish_year")}
+    except Exception as e:
+        out[bid]={"err":str(e)}
+    print(bid,out[bid])
+    time.sleep(0.4)
+json.dump(out,open("src/data/openlibrary.json","w"),indent=1)

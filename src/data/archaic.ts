@@ -1,0 +1,73 @@
+// Curated fallback for older words the free dictionary misses or explains badly.
+export type Entry = { pos: string; definition: string; basically: string; phonetic?: string };
+
+export const archaic: Record<string, Entry> = {
+  thee: { pos: "pronoun", definition: "Archaic form of 'you' as the object of a verb or preposition.", basically: "'you' (old-fashioned)", phonetic: "/ðiː/" },
+  thou: { pos: "pronoun", definition: "Archaic form of 'you' as the subject of a verb.", basically: "'you', but make it 1800s", phonetic: "/ðaʊ/" },
+  thy: { pos: "determiner", definition: "Archaic form of 'your'.", basically: "'your'", phonetic: "/ðaɪ/" },
+  thine: { pos: "pronoun", definition: "Archaic form of 'yours'.", basically: "'yours'", phonetic: "/ðaɪn/" },
+  hath: { pos: "verb", definition: "Archaic third-person singular present of 'have'.", basically: "'has'", phonetic: "/hæθ/" },
+  doth: { pos: "verb", definition: "Archaic third-person singular present of 'do'.", basically: "'does'", phonetic: "/dʌθ/" },
+  ere: { pos: "preposition", definition: "Before (in time).", basically: "'before'", phonetic: "/ɛə/" },
+  whither: { pos: "adverb", definition: "To what place or state.", basically: "'where to?'", phonetic: "/ˈwɪðə/" },
+  whence: { pos: "adverb", definition: "From what place or source.", basically: "'where from?'", phonetic: "/wɛns/" },
+  hither: { pos: "adverb", definition: "To or toward this place.", basically: "'over here'", phonetic: "/ˈhɪðə/" },
+  thither: { pos: "adverb", definition: "To or toward that place.", basically: "'over there'", phonetic: "/ˈðɪðə/" },
+  wherefore: { pos: "adverb", definition: "For what reason.", basically: "'why'", phonetic: "/ˈwɛəfɔː/" },
+  nay: { pos: "adverb", definition: "No; or rather, and more than that.", basically: "'no' or 'actually, even more'", phonetic: "/neɪ/" },
+  perchance: { pos: "adverb", definition: "By some chance; perhaps.", basically: "'maybe'", phonetic: "/pəˈtʃɑːns/" },
+  forsooth: { pos: "adverb", definition: "Indeed; in truth (often ironic).", basically: "'for real'", phonetic: "/fəˈsuːθ/" },
+  anon: { pos: "adverb", definition: "Soon; shortly.", basically: "'in a sec'", phonetic: "/əˈnɒn/" },
+  oft: { pos: "adverb", definition: "Often.", basically: "'often'", phonetic: "/ɒft/" },
+  "'twas": { pos: "contraction", definition: "It was.", basically: "'it was'" },
+  amiable: { pos: "adjective", definition: "Having or displaying a friendly and pleasant manner.", basically: "nice to be around, golden retriever energy", phonetic: "/ˈeɪmiəbl/" },
+  condescension: { pos: "noun", definition: "In older usage, graciousness toward those of lower rank; now, a patronizing attitude.", basically: "talking down to someone (in Austen it can also mean being gracious)", phonetic: "/ˌkɒndɪˈsɛnʃn/" },
+  countenance: { pos: "noun", definition: "A person's face or facial expression.", basically: "someone's face / the look on it", phonetic: "/ˈkaʊntənəns/" },
+  civility: { pos: "noun", definition: "Formal politeness and courtesy in behaviour or speech.", basically: "being polite even if you don't love them", phonetic: "/sɪˈvɪlɪti/" },
+  felicity: { pos: "noun", definition: "Intense happiness; the ability to find appropriate expression.", basically: "deep happiness", phonetic: "/fəˈlɪsɪti/" },
+  connexion: { pos: "noun", definition: "Older spelling of 'connection'; often a relationship by marriage or family.", basically: "'connection', usually family or marriage ties", phonetic: "/kəˈnɛkʃn/" },
+  establishment: { pos: "noun", definition: "In period novels, a settled position in life, usually through marriage or income.", basically: "being set for life (usually via marriage)" },
+  entail: { pos: "noun", definition: "A legal settlement restricting who can inherit property, often to male heirs.", basically: "the rule that the house goes to a male relative, not the daughters", phonetic: "/ɪnˈteɪl/" },
+  chaise: { pos: "noun", definition: "A light horse-drawn carriage for one or two people.", basically: "an old-timey two-seater carriage", phonetic: "/ʃeɪz/" },
+  postchaise: { pos: "noun", definition: "A hired carriage for fast travel, with horses changed at each stage.", basically: "the Uber of the 1800s" },
+  governess: { pos: "noun", definition: "A woman employed to teach children in a private household.", basically: "a live-in private tutor", phonetic: "/ˈɡʌvənɪs/" },
+  moor: { pos: "noun", definition: "A tract of open, uncultivated upland, typically covered with heather.", basically: "wild, windy, empty hills", phonetic: "/mʊə/" },
+  parlour: { pos: "noun", definition: "A sitting room in a private house.", basically: "the nice living room for guests", phonetic: "/ˈpɑːlə/" },
+  drawing: { pos: "noun", definition: "(drawing-room) A room for receiving visitors, withdrawn to after dinner.", basically: "the fancy hangout room" },
+  sensible: { pos: "adjective", definition: "In older usage, aware of or sensitive to something.", basically: "in old books often means 'aware of' (sensible of = conscious of)" },
+  hysterics: { pos: "noun", definition: "A wildly emotional outburst.", basically: "a full meltdown" },
+  vexed: { pos: "adjective", definition: "Annoyed, frustrated or worried.", basically: "low-key annoyed", phonetic: "/vɛkst/" },
+  insipid: { pos: "adjective", definition: "Lacking flavour, vigour or interest.", basically: "boring, bland, giving nothing", phonetic: "/ɪnˈsɪpɪd/" },
+  sanguine: { pos: "adjective", definition: "Optimistic or positive, especially in a difficult situation.", basically: "weirdly optimistic", phonetic: "/ˈsaŋɡwɪn/" },
+  ennui: { pos: "noun", definition: "A feeling of listlessness and dissatisfaction from a lack of excitement.", basically: "being bored of life", phonetic: "/ɒnˈwiː/" },
+  languid: { pos: "adjective", definition: "Displaying a disinclination for physical exertion; relaxed and slow.", basically: "lazy in a pretty way", phonetic: "/ˈlaŋɡwɪd/" },
+  melancholy: { pos: "noun", definition: "A deep, pensive and long-lasting sadness.", basically: "sad but poetic about it", phonetic: "/ˈmɛlənkəli/" },
+  ardent: { pos: "adjective", definition: "Enthusiastic or passionate.", basically: "very, very into it", phonetic: "/ˈɑːdnt/" },
+  ardently: { pos: "adverb", definition: "In a passionate or enthusiastic way.", basically: "with everything you've got", phonetic: "/ˈɑːdntli/" },
+  impertinence: { pos: "noun", definition: "Lack of respect; rudeness.", basically: "being cheeky / talking back" },
+  impertinent: { pos: "adjective", definition: "Not showing proper respect; rude.", basically: "sassy, in a way that gets you in trouble" },
+  prodigious: { pos: "adjective", definition: "Remarkably or impressively great in extent, size or degree.", basically: "huge, impressive" },
+  wretch: { pos: "noun", definition: "An unfortunate or unhappy person; a despicable person.", basically: "a miserable person, or a terrible one", phonetic: "/rɛtʃ/" },
+  wretched: { pos: "adjective", definition: "In a very unhappy or unfortunate state; of poor quality.", basically: "awful, miserable", phonetic: "/ˈrɛtʃɪd/" },
+  fiend: { pos: "noun", definition: "An evil spirit or demon; a very wicked or cruel person.", basically: "a monster / a demon", phonetic: "/fiːnd/" },
+  ague: { pos: "noun", definition: "A fever with shivering, often malaria.", basically: "a bad fever with chills", phonetic: "/ˈeɪɡjuː/" },
+  benevolent: { pos: "adjective", definition: "Well meaning and kindly.", basically: "kind, good-hearted" },
+  pensive: { pos: "adjective", definition: "Engaged in deep or serious thought.", basically: "lost in thought, staring out the window" },
+  reverie: { pos: "noun", definition: "A state of being pleasantly lost in one's thoughts; a daydream.", basically: "a daydream", phonetic: "/ˈrɛvəri/" },
+  voluptuous: { pos: "adjective", definition: "Relating to or characterized by luxury or sensual pleasure.", basically: "indulgent, sensual" },
+  supercilious: { pos: "adjective", definition: "Behaving as though one thinks one is superior to others.", basically: "stuck-up" },
+  indolent: { pos: "adjective", definition: "Wanting to avoid activity or exertion; lazy.", basically: "lazy" },
+  epigram: { pos: "noun", definition: "A pithy saying or remark expressing an idea in a clever way.", basically: "a witty one-liner" },
+  ineffable: { pos: "adjective", definition: "Too great or extreme to be expressed in words.", basically: "beyond words" },
+  orgastic: { pos: "adjective", definition: "Relating to intense excitement (Fitzgerald's word in Gatsby).", basically: "wildly, ecstatically hopeful" },
+  sojourn: { pos: "noun", definition: "A temporary stay.", basically: "a short stay somewhere" },
+  ostentatious: { pos: "adjective", definition: "Designed to impress or attract notice; showy.", basically: "flashy, trying too hard" },
+};
+
+const SUFFIXES = ["'s", "s", "es", "ed", "d", "ing", "ly"];
+export function lookupArchaic(w: string): Entry | undefined {
+  const k = w.toLowerCase();
+  if (archaic[k]) return archaic[k];
+  for (const s of SUFFIXES) if (k.endsWith(s) && archaic[k.slice(0, -s.length)]) return archaic[k.slice(0, -s.length)];
+  return undefined;
+}
